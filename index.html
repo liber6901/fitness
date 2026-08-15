@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <title>健身饮食记录</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1 id="page-title">今天</h1>
+  </header>
+
+  <main id="view-today" class="view">
+    <section class="card">
+      <h2>今日训练</h2>
+      <p id="today-workout" class="big">—</p>
+      <button class="btn" data-nav="log" data-sub="workout">记录训练</button>
+    </section>
+    <section class="card">
+      <h2>今日蛋白质</h2>
+      <div class="progress"><div id="protein-bar" class="progress-fill"></div></div>
+      <p id="protein-text" class="muted">0 / 110 g</p>
+      <button class="btn" data-nav="log" data-sub="diet">记录饮食</button>
+    </section>
+    <section class="card">
+      <h2>体重</h2>
+      <p id="latest-weight" class="big">—</p>
+      <button class="btn" data-nav="log" data-sub="body">记录体重</button>
+    </section>
+  </main>
+
+  <main id="view-log" class="view hidden">
+    <nav class="subtabs">
+      <button class="subtab active" data-subtab="workout">训练</button>
+      <button class="subtab" data-subtab="diet">饮食</button>
+      <button class="subtab" data-subtab="body">身体</button>
+    </nav>
+
+    <section id="sub-workout" class="subview">
+      <div class="card">
+        <label>训练日</label>
+        <div class="seg"><button class="seg-btn active" data-day="A">A 日</button><button class="seg-btn" data-day="B">B 日</button></div>
+        <label>日期</label>
+        <input type="date" id="w-date">
+        <div id="w-exercises"></div>
+        <button class="btn ghost" id="w-add">+ 添加动作</button>
+        <label>备注</label>
+        <input type="text" id="w-note" placeholder="可选">
+        <button class="btn primary" id="w-save">保存训练</button>
+        <p id="w-msg" class="msg"></p>
+      </div>
+      <div class="card"><h3>历史记录</h3><div id="w-history"></div></div>
+    </section>
+
+    <section id="sub-diet" class="subview hidden">
+      <div class="card">
+        <label>餐次</label>
+        <div class="seg">
+          <button class="seg-btn active" data-meal="lunch">午餐</button>
+          <button class="seg-btn" data-meal="dinner">晚餐</button>
+          <button class="seg-btn" data-meal="snack">夜宵</button>
+        </div>
+        <label>日期</label>
+        <input type="date" id="d-date">
+        <label>吃了什么</label>
+        <input type="text" id="d-food" placeholder="例如：鸡胸 + 米饭">
+        <label>蛋白质 (g)</label>
+        <input type="number" id="d-protein" inputmode="decimal" placeholder="35">
+        <label>热量 (kcal)</label>
+        <input type="number" id="d-calories" inputmode="numeric" placeholder="600">
+        <button class="btn primary" id="d-save">保存饮食</button>
+        <p id="d-msg" class="msg"></p>
+      </div>
+      <div class="card"><h3>今日饮食</h3><div id="d-today"></div></div>
+    </section>
+
+    <section id="sub-body" class="subview hidden">
+      <div class="card">
+        <label>日期</label>
+        <input type="date" id="b-date">
+        <label>体重 (kg)</label>
+        <input type="number" id="b-weight" inputmode="decimal" step="0.1" placeholder="60">
+        <label>体脂 %（可选）</label>
+        <input type="number" id="b-bodyfat" inputmode="decimal" step="0.1" placeholder="可选">
+        <button class="btn primary" id="b-save">保存身体数据</button>
+        <p id="b-msg" class="msg"></p>
+      </div>
+      <div class="card"><h3>历史</h3><div id="b-history"></div></div>
+    </section>
+  </main>
+
+  <main id="view-stats" class="view hidden">
+    <section class="card"><h2>体重趋势</h2><div id="chart-weight" class="chart"></div></section>
+    <section class="card"><h2>每周训练次数</h2><div id="chart-workout" class="chart"></div></section>
+    <section class="card"><h2>每日蛋白质</h2><div id="chart-protein" class="chart"></div></section>
+  </main>
+
+  <main id="view-settings" class="view hidden">
+    <section class="card">
+      <h2>目标</h2>
+      <label>每日蛋白质 (g)</label>
+      <input type="number" id="s-protein" inputmode="numeric">
+      <label>每日热量 (kcal)</label>
+      <input type="number" id="s-calories" inputmode="numeric">
+      <button class="btn primary" id="s-save">保存目标</button>
+      <p id="s-msg" class="msg"></p>
+    </section>
+    <section class="card">
+      <h2>导出</h2>
+      <button class="btn" id="e-json">JSON（完整备份）</button>
+      <button class="btn" id="e-csv-workout">CSV（训练）</button>
+      <button class="btn" id="e-csv-diet">CSV（饮食）</button>
+      <button class="btn" id="e-csv-body">CSV（身体）</button>
+      <button class="btn" id="e-md">Markdown（Obsidian）</button>
+    </section>
+    <section class="card">
+      <h2>导入</h2>
+      <input type="file" id="i-file" accept="application/json">
+      <p id="i-msg" class="msg"></p>
+    </section>
+    <section class="card"><p class="muted">数据仅存本机浏览器，换机或清缓存前请先导出备份。</p></section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-nav="today">今天</button>
+    <button class="nav-btn" data-nav="log">记录</button>
+    <button class="nav-btn" data-nav="stats">统计</button>
+    <button class="nav-btn" data-nav="settings">设置</button>
+  </nav>
+
+  <script src="js/store.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+  </script>
+</body>
+</html>
